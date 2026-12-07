@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>하루 10분 알로하~♡와 일본어여행! · JLPT N4 급</title>
+<style>
+  :root{
+    --paper:#FAF7F2;
+    --card:#FFFFFF;
+    --ink:#1E2A3A;
+    --muted:#6C7788;
+    --line:#E7DFD4;
+    --coral:#C85A6E;
+    --coral-soft:#FBEDF0;
+    --green:#2F7D5D;
+    --green-soft:#E9F4EE;
+    --gold:#C99A3F;
+    --shadow:0 10px 30px rgba(30,42,58,.07);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1000px 500px at 50% -200px, #FFF3F0 0%, rgba(255,243,240,0) 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    padding:0 0 env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:20px 18px 56px}
+  h1,h2,h3,p{margin:0}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px var(--coral-soft)}
+  .brand small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .nav-btn{
+    font-size:13px;font-weight:700;color:var(--ink);background:var(--card);
+    border:1px solid var(--line);border-radius:999px;padding:8px 14px;transition:.16s;
+    white-space:nowrap;
+  }
+  .nav-btn:hover{border-color:var(--coral);color:var(--coral)}
+  .nav-cluster{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:clamp(20px,4vw,34px);box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .hero:after{
+    content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,#FBEDF0 0%,rgba(251,237,240,0) 70%);
+  }
+  .hero-badge{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.02em;
+    color:var(--coral);background:var(--coral-soft);border-radius:999px;padding:5px 12px;
+  }
+  .hero h1{
+    font-family:Hahmlet,"Nanum Myeongjo",Batang,"Times New Roman",serif;
+    font-size:clamp(24px,4.4vw,38px);line-height:1.32;letter-spacing:-.02em;
+    margin:14px 0 10px;font-weight:800;
+  }
+  .hero h1 .mark{color:var(--coral);white-space:nowrap}
+  .hero-sub{color:var(--muted);font-size:clamp(13px,1.6vw,15px)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{
+    font-size:12.5px;font-weight:700;color:var(--ink);background:#F6F2EA;
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+  }
+  .chip b{color:var(--coral)}
+
+  /* ---------- journey ---------- */
+  .journey{margin:22px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .journey-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .journey-head h2{font-size:14.5px;font-weight:800}
+  .journey-head span{font-size:12.5px;color:var(--muted);font-weight:700}
+  .track{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .track .seg{height:7px;border-radius:99px;background:#EFE9E0;overflow:hidden;position:relative}
+  .track .seg span{position:absolute;inset:0;width:0%;background:var(--coral);border-radius:99px;transition:width .5s ease}
+  .track .seg.done span{width:100%}
+  .track .seg.now span{width:38%}
+  .track-labels{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  .track-labels div{font-size:11px;color:var(--muted);font-weight:700;text-align:center}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+  .toggle{
+    display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;transition:.16s;
+  }
+  .toggle .sw{width:34px;height:19px;border-radius:99px;background:#DED8CE;position:relative;transition:.18s;flex:none}
+  .toggle .sw:after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .toggle[aria-pressed="true"]{border-color:var(--coral);color:var(--coral);background:#FFF9FA}
+  .toggle[aria-pressed="true"] .sw{background:var(--coral)}
+  .toggle[aria-pressed="true"] .sw:after{left:17px}
+  .toolbar .spacer{flex:1 1 8px}
+
+  /* ---------- step cards ---------- */
+  .section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 2px 12px;flex-wrap:wrap}
+  .section-title h2{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+  .section-title span{font-size:12.5px;color:var(--muted)}
+  .steps{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:760px){.steps{grid-template-columns:1fr 1fr}}
+  .step-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+    display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow);position:relative;transition:.18s;
+  }
+  .step-card.locked{opacity:.72;background:#FCFAF6}
+  .step-card.cleared{border-color:#CFE4D8}
+  .step-no{
+    flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    font-weight:900;font-size:15px;color:var(--coral);background:var(--coral-soft);letter-spacing:-.02em;
+  }
+  .step-card.cleared .step-no{background:var(--green-soft);color:var(--green)}
+  .step-card.locked .step-no{background:#F1EDE6;color:#A7A196}
+  .step-body{flex:1;min-width:0}
+  .step-body h3{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+  .step-body p{font-size:12.8px;color:var(--muted);margin-top:3px}
+  .step-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tag{font-size:11.5px;font-weight:700;color:var(--muted);background:#F6F2EA;border-radius:6px;padding:3px 8px}
+  .tag.good{color:var(--green);background:var(--green-soft)}
+  .tag.hot{color:var(--coral);background:var(--coral-soft)}
+  .step-act{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    font-size:13.5px;font-weight:800;border-radius:12px;padding:11px 16px;transition:.16s;
+    border:1px solid transparent;background:#F3EEE6;color:var(--ink);
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.primary:hover{background:#2A3A50}
+  .btn.coral{background:var(--coral);color:#fff}
+  .btn.coral:hover{background:#B44E62}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+  .btn.ghost:hover{border-color:var(--coral);color:var(--coral)}
+  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .stamp{
+    position:absolute;right:14px;top:14px;width:58px;height:58px;border-radius:50%;
+    border:2px dashed var(--green);color:var(--green);display:grid;place-items:center;
+    font-size:11px;font-weight:900;line-height:1.1;text-align:center;transform:rotate(-12deg);
+    background:rgba(233,244,238,.7);letter-spacing:-.02em;
+  }
+  .lock{position:absolute;right:16px;top:16px;color:#B7B0A4;line-height:1}
+  .tag .ic-lock,.btn .ic-lock{margin-right:2px}
+
+  /* ---------- quiz ---------- */
+  #view-quiz,#view-result{display:none}
+  body[data-view="quiz"] #view-quiz{display:block}
+  body[data-view="result"] #view-result{display:block}
+  body[data-view="quiz"] #view-home,body[data-view="result"] #view-home{display:none}
+
+  .quiz-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .back{font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px}
+  .back:hover{color:var(--coral);border-color:var(--coral)}
+  .quiz-step-label{font-size:13px;font-weight:800;color:var(--coral);background:var(--coral-soft);border-radius:999px;padding:6px 13px}
+  .quiz-count{font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .progress{height:6px;border-radius:99px;background:#EDE7DD;overflow:hidden;margin:10px 0 20px}
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),#E08A99);border-radius:99px;transition:width .35s ease}
+
+  .q-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3.4vw,28px);box-shadow:var(--shadow)}
+  .q-ask{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+  .q-jp{
+    font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",Hahmlet,serif;
+    font-size:clamp(21px,3.6vw,28px);line-height:2.15;margin:14px 0 6px;letter-spacing:.01em;word-break:keep-all;
+  }
+  ruby{ruby-position:over}
+  rt{font-size:.48em;color:var(--coral);font-weight:600;letter-spacing:0}
+  body.no-furi rt{display:none}
+  .target{border-bottom:2.5px solid var(--coral);padding-bottom:1px}
+  .q-hint .hl{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#fff;background:var(--gold);border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+  .q-hint{
+    margin-top:14px;font-size:13.5px;color:#4E5A6B;background:#F7F3EC;border-left:3px solid var(--gold);
+    border-radius:0 10px 10px 0;padding:10px 14px;display:none;
+  }
+  body.show-meaning .q-hint{display:block}
+  .choices{display:grid;gap:10px;margin-top:20px}
+  @media(min-width:720px){.choices{grid-template-columns:1fr 1fr}}
+  .choice{
+    display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+    background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;
+    font-size:15px;font-weight:700;transition:.14s;line-height:1.5;
+  }
+  .choice:hover:not(:disabled){border-color:var(--coral);background:#FFFBFC;transform:translateY(-1px)}
+  .choice .key{
+    flex:none;width:26px;height:26px;border-radius:8px;background:#F4F0E9;color:var(--muted);
+    display:grid;place-items:center;font-size:12.5px;font-weight:900;
+  }
+  .choice.correct{border-color:var(--green);background:var(--green-soft)}
+  .choice.correct .key{background:var(--green);color:#fff}
+  .choice.wrong{border-color:var(--cordial,#C85A6E);background:var(--coral-soft)}
+  .choice.wrong{border-color:var(--coral)}
+  .choice.wrong .key{background:var(--coral);color:#fff}
+  .choice:disabled{cursor:default}
+
+  .feedback{margin-top:18px;border-radius:16px;padding:16px 18px;display:none;animation:pop .22s ease}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--green-soft);border:1px solid #CDE5D8}
+  .feedback.no{background:var(--coral-soft);border:1px solid #F1D3D9}
+  .fb-head{font-size:14.5px;font-weight:900;letter-spacing:-.01em}
+  .feedback.ok .fb-head{color:var(--green)}
+  .feedback.no .fb-head{color:var(--coral)}
+  .fb-body{font-size:13.5px;color:#42505F;margin-top:6px;line-height:1.75}
+  .fb-body b{color:var(--ink)}
+  .fb-actions{display:flex;justify-content:flex-end;margin-top:12px}
+  @keyframes pop{from{transform:translateY(6px)}to{transform:none}}
+  @media print{.feedback{animation:none!important}.big-stamp{animation:none!important}}
+
+  /* ---------- result ---------- */
+  .result-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,38px);box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+  .score-ring{
+    width:168px;height:168px;margin:6px auto 8px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--coral) calc(var(--pct) * 1%), #EFE9E0 0);
+    position:relative;
+  }
+  .score-ring:after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--card)}
+  .score-inner{position:relative;z-index:1}
+  .score-inner b{display:block;font-size:38px;font-weight:900;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .score-inner span{font-size:12px;font-weight:800;color:var(--muted)}
+  .result-card h2{font-size:clamp(20px,3vw,24px);font-weight:900;margin-top:10px;letter-spacing:-.02em}
+  .result-sub{color:var(--muted);font-size:13.5px;margin-top:6px}
+  .result-row{display:grid;grid-template-columns:1fr;gap:8px;margin:22px auto 0;max-width:520px;text-align:left}
+  .result-row div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;background:#F8F5EF;border-radius:10px;padding:10px 14px}
+  .result-row b{font-weight:800}
+  .result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .big-stamp{
+    position:absolute;right:26px;top:24px;width:86px;height:86px;border:3px double var(--green);border-radius:50%;
+    color:var(--green);display:grid;place-items:center;font-weight:900;font-size:13px;
+    transform:rotate(-14deg);background:rgba(233,244,238,.65);animation:stampIn .4s ease;
+  }
+  @keyframes stampIn{from{opacity:0;transform:rotate(-14deg) scale(1.6)}to{opacity:1;transform:rotate(-14deg) scale(1)}}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;background:rgba(24,30,40,.42);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0}
+  .modal.open{display:flex}
+  @media(min-width:720px){.modal{align-items:center;padding:24px}}
+  .sheet{
+    background:var(--paper);width:100%;max-width:720px;max-height:88vh;border-radius:22px 22px 0 0;
+    display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.2);
+  }
+  @media(min-width:720px){.sheet{border-radius:22px}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+  .sheet-head h2{font-size:16px;font-weight:900}
+  .icon-btn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#EFE9E0;font-size:15px;font-weight:800;color:var(--muted)}
+  .sheet-body{padding:16px 20px 22px;overflow:auto;-webkit-overflow-scrolling:touch}
+  .sheet-foot{padding:12px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;background:var(--paper)}
+  .wrong-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+  .wrong-item .wtop{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+  .wrong-item .wstep{font-size:11.5px;font-weight:800;color:var(--coral);background:var(--coral-soft);border-radius:6px;padding:2px 8px}
+  .wrong-item .wjp{font-size:15px;font-weight:700;line-height:1.9;margin:2px 0 8px}
+  .wrong-item .wans{font-size:12.5px;color:var(--muted)}
+  .wrong-item .wans b{color:var(--ink)}
+  .wrong-item .wexp{font-size:12.5px;color:#42505F;margin-top:6px;background:#F8F5EF;border-radius:8px;padding:8px 10px}
+  .empty{text-align:center;color:var(--muted);font-size:13.5px;padding:26px 10px}
+  .empty .big{display:block;font-size:30px;margin-bottom:6px}
+
+  .foot-note{margin:26px 2px 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+  .foot-note b{color:var(--ink)}
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+    font-size:13px;font-weight:700;border-radius:999px;padding:10px 18px;opacity:0;pointer-events:none;transition:.22s;z-index:90;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="home">
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>알로하~♡ 일본어여행<small>JLPT N4 · 하루 10분 구몬식</small></div>
+    </div>
+    <div class="nav-cluster">
+      <button class="nav-btn" id="btnWrongTop" type="button">오답 노트</button>
+      <button class="nav-btn" id="btnReset" type="button">학습 기록 초기화</button>
+    </div>
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <section id="view-home">
+    <div class="hero">
+      <span class="hero-badge">AI교수법 과제 · 단일 HTML 학습 웹앱</span>
+      <h1>하루 10분 <span class="mark">알로하~♡</span>와<br>일본어여행! · JLPT N4 급</h1>
+      <p class="hero-sub">초보 학습자가 스스로 10문항씩 풀며, 90점을 넘기면 다음 단계가 열리는 구몬식 자기주도 코스입니다.</p>
+      <div class="chips">
+        <span class="chip">총 <b>40문항</b></span>
+        <span class="chip">4단계 · 단계당 10문항</span>
+        <span class="chip">통과 기준 <b>90점(9문항)</b></span>
+        <span class="chip">무설치 · 오프라인 동작</span>
+      </div>
+    </div>
+
+    <div class="journey">
+      <div class="journey-head">
+        <h2>여행 경로</h2>
+        <span id="journeyText">Step 1부터 시작해요</span>
+      </div>
+      <div class="track" id="track">
+        <div class="seg"><span></span></div>
+        <div class="seg"><span></span></div>
+        <div class="seg"><span></span></div>
+        <div class="seg"><span></span></div>
+      </div>
+      <div class="track-labels">
+        <div>STEP 1</div><div>STEP 2</div><div>STEP 3</div><div>STEP 4</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="toggle" id="tgFuri" type="button" aria-pressed="true"><span class="sw"></span>후리가나</button>
+      <button class="toggle" id="tgMean" type="button" aria-pressed="false"><span class="sw"></span>한국어 뜻 힌트</button>
+      <span class="spacer"></span>
+      <button class="nav-btn" id="btnWrong" type="button">오답 노트 모아보기</button>
+    </div>
+
+    <div class="section-title">
+      <h2>학습 단계</h2>
+      <span>10문항 중 9문항 이상이면 통과</span>
+    </div>
+    <div class="steps" id="stepList"></div>
+
+    <p class="foot-note">
+      학습 진도·단계별 최고 점수·오답은 이 브라우저에만 저장됩니다(<b>localStorage</b>).<br>
+      다른 기기로 옮길 때는 이 파일(.html)을 그대로 열면 됩니다.
+    </p>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="view-quiz">
+    <div class="quiz-head">
+      <button class="back" id="btnBackHome" type="button">← 홈</button>
+      <span class="quiz-step-label" id="quizLabel">STEP 1</span>
+      <span class="quiz-count" id="quizCount">1 / 10</span>
+    </div>
+    <div class="progress"><i id="quizBar"></i></div>
+
+    <div class="q-card">
+      <p class="q-ask" id="qAsk"></p>
+      <p class="q-jp" id="qJp"></p>
+      <p class="q-hint" id="qHint"></p>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback">
+        <div class="fb-head" id="fbHead"></div>
+        <div class="fb-body" id="fbBody"></div>
+        <div class="fb-actions"><button class="btn primary" id="btnNext" type="button">다음 문제 →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="view-result">
+    <div class="result-card" id="resultCard"></div>
+  </section>
+</div>
+
+<!-- ============ WRONG NOTE MODAL ============ -->
+<div class="modal" id="wrongModal" role="dialog" aria-modal="true" aria-labelledby="wrongTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="wrongTitle">오답 노트</h2>
+      <button class="icon-btn" id="wrongClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-body" id="wrongBody"></div>
+    <div class="sheet-foot" id="wrongFoot"></div>
+  </div>
+</div>
+
+<!-- ============ CONFIRM MODAL ============ -->
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="sheet" style="max-width:460px">
+    <div class="sheet-head">
+      <h2 id="confirmTitle">학습 기록 초기화</h2>
+      <button class="icon-btn" id="confirmClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-body" style="font-size:13.5px;color:#42505F">
+      진도·단계별 최고 점수·해금 상태·오답 노트가 모두 지워지고 <b>Step 1</b>부터 다시 시작합니다.<br>이 작업은 되돌릴 수 없어요.
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="confirmNo" type="button">취소</button>
+      <button class="btn coral" id="confirmYes" type="button">모두 지우기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     1. 문항 데이터 (Step 1~4, 각 10문항)
+        표기법: 漢字《かんじ》= 후리가나, [[漢字]]= 문제의 표적
+     ========================================================= */
+  var STEPS = [
+    {
+      id:"s1", no:1, title:"기초 어휘 · 한자 읽기",
+      desc:"N5~N4 기초 한자와 생활 어휘의 읽기",
+      questions:[
+        { id:"1-1", ask:"밑줄 친 「今日」의 읽기로 알맞은 것은?",
+          jp:"[[今日]]は いい 天気《てんき》ですね。", hint:"오늘은 날씨가 좋네요.",
+          choices:["きょう","こんにち","けさ","あした"], answer:0,
+          exp:"「今日」는 '오늘'이라는 뜻으로 <b>きょう</b>라고 읽습니다. 「けさ」는 '오늘 아침', 「あした」는 '내일'이에요. 「こんにち」는 인사 「こんにちは」에 남아 있는 옛 읽기입니다." },
+        { id:"1-2", ask:"밑줄 친 「毎朝」의 읽기로 알맞은 것은?",
+          jp:"[[毎朝]]、新聞《しんぶん》を 読みます。", hint:"매일 아침 신문을 읽습니다.",
+          choices:["まいあさ","まいちょう","まいにち","まいばん"], answer:0,
+          exp:"「毎」는 '매', 「朝」는 '아침' → <b>まいあさ</b>입니다. 「まいにち」는 毎日(매일), 「まいばん」은 毎晩(매일 밤)이에요." },
+        { id:"1-3", ask:"밑줄 친 「会社」의 읽기로 알맞은 것은?",
+          jp:"電車《でんしゃ》で [[会社]]へ 行きます。", hint:"전철로 회사에 갑니다.",
+          choices:["かいしゃ","がいしゃ","かいし","あいしゃ"], answer:0,
+          exp:"「会社」는 <b>かいしゃ</b>(회사)입니다. 「がいしゃ」는 外車(외제차)로 뜻이 달라져요. 「電車(でんしゃ)」와 함께 N5의 기본 어휘입니다." },
+        { id:"1-4", ask:"밑줄 친 「友達」의 읽기로 알맞은 것은?",
+          jp:"週末《しゅうまつ》、[[友達]]と 映画《えいが》を 見ました。", hint:"주말에 친구와 영화를 봤습니다.",
+          choices:["ともだち","ゆうだち","ともたち","ゆうじん"], answer:0,
+          exp:"「友」는 とも, 「達」는 だち → <b>ともだち</b>입니다. 「ゆうじん(友人)」도 '친구'라는 뜻이지만, 「友達」의 읽기는 ともだち예요." },
+        { id:"1-5", ask:"밑줄 친 「図書館」의 읽기로 알맞은 것은?",
+          jp:"[[図書館]]で 本《ほん》を 借りました。", hint:"도서관에서 책을 빌렸습니다.",
+          choices:["としょかん","ずしょかん","としょこう","とじょかん"], answer:0,
+          exp:"「図書館」는 <b>としょかん</b>입니다. 「図」는 と, 「書」는 しょ로 읽고, ずしょかん은 틀린 읽기예요." },
+        { id:"1-6", ask:"밑줄 친 「準備」의 읽기로 알맞은 것은?",
+          jp:"旅行《りょこう》の [[準備]]を しています。", hint:"여행 준비를 하고 있습니다.",
+          choices:["じゅんび","じゅんぴ","せいび","しゅんび"], answer:0,
+          exp:"「準備」는 <b>じゅんび</b>(준비)입니다. 「せいび」는 整備(정비)로 다른 한자이며, 발음이 비슷한 じゅんぴ는 틀린 읽기예요." },
+        { id:"1-7", ask:"밑줄 친 「薬」의 읽기로 알맞은 것은?",
+          jp:"病院《びょういん》へ 行って、[[薬]]を もらいました。", hint:"병원에 가서 약을 받았습니다.",
+          choices:["くすり","やく","ぐすり","くすい"], answer:0,
+          exp:"「薬」는 단독으로 쓸 때 <b>くすり</b>로 읽습니다. 「やく」는 「薬局(やっきょく)」처럼 다른 말과 붙을 때의 음독이에요." },
+        { id:"1-8", ask:"밑줄 친 「約束」의 읽기로 알맞은 것은?",
+          jp:"[[約束]]の 時間《じかん》に 間に合いました。", hint:"약속 시간에 늦지 않게 도착했습니다.",
+          choices:["やくそく","やくぞく","やっそく","よやく"], answer:0,
+          exp:"「約束」는 <b>やくそく</b>(약속)입니다. 「よやく」는 予約(예약)으로 비슷하게 쓰이지만 다른 단어예요." },
+        { id:"1-9", ask:"밑줄 친 「料理」의 읽기로 알맞은 것은?",
+          jp:"この [[料理]]は とても おいしいです。", hint:"이 요리는 아주 맛있습니다.",
+          choices:["りょうり","りょうい","ろうり","りょり"], answer:0,
+          exp:"「料理」는 <b>りょうり</b>(요리)입니다. 「料」의 장음 りょう를 빼먹지 않도록 주의하세요." },
+        { id:"1-10", ask:"밑줄 친 「経験」의 읽기로 알맞은 것은?",
+          jp:"アルバイトの [[経験]]が あります。", hint:"아르바이트 경험이 있습니다.",
+          choices:["けいけん","けんけい","げんけい","けいごん"], answer:0,
+          exp:"「経験」는 <b>けいけん</b>(경험)입니다. 「経験がある」는 '경험이 있다'라는 N4 단골 표현이에요." }
+      ]
+    },
+    {
+      id:"s2", no:2, title:"기초 문법 · 조사",
+      desc:"は · が · を · に · で · から · まで · も · の · と",
+      questions:[
+        { id:"2-1", ask:"괄호에 들어갈 조사로 알맞은 것은?",
+          jp:"わたし（　）学生《がくせい》です。", hint:"저는 학생입니다.",
+          choices:["は","を","で","へ"], answer:0,
+          exp:"문장의 주제를 나타내는 <b>は</b>가 들어갑니다. 「わたしは 学生です」= '저는 학생입니다'. を는 목적어, で는 장소·수단에 쓰는 조사예요." },
+        { id:"2-2", ask:"괄호에 들어갈 조사로 알맞은 것은?",
+          jp:"毎日《まいにち》 日本語《にほんご》（　）勉強《べんきょう》します。", hint:"매일 일본어를 공부합니다.",
+          choices:["を","が","に","で"], answer:0,
+          exp:"동작의 대상(목적어)에는 <b>を</b>를 씁니다. 「日本語を 勉強します」= '일본어를 공부합니다'. が는 주어, に·で는 장소·시간에 쓰는 조사예요." },
+        { id:"2-3", ask:"괄호에 들어갈 조사로 알맞은 것은?",
+          jp:"毎朝《まいあさ》 ７時《しちじ》（　）起《お》きます。", hint:"매일 아침 7시에 일어납니다.",
+          choices:["に","を","で","が"], answer:0,
+          exp:"구체적인 시각에는 <b>に</b>를 붙입니다. 「７時に 起きます」= '7시에 일어납니다'. 단, 「今日」「毎日」처럼 기준이 되는 말 뒤에는 に를 쓰지 않아요." },
+        { id:"2-4", ask:"괄호에 들어갈 조사로 알맞은 것은?",
+          jp:"図書館《としょかん》（　）勉強《べんきょう》します。", hint:"도서관에서 공부합니다.",
+          choices:["で","に","を","へ"], answer:0,
+          exp:"행동이 일어나는 장소에는 <b>で</b>를 씁니다. に는 '존재하는 장소'나 '도착점'에 쓰여서 「図書館に 勉強します」는 틀린 문장이에요." },
+        { id:"2-5", ask:"괄호에 들어갈 조사로 알맞은 것은?",
+          jp:"授業《じゅぎょう》は ９時《くじ》（　）始《はじ》まります。", hint:"수업은 9시부터 시작합니다.",
+          choices:["から","まで","に","で"], answer:0,
+          exp:"시작점에는 <b>から</b>를 씁니다. 「９時から 始まります」= '9시부터 시작합니다'. 끝점에는 まで를 써서 「９時から ５時まで」처럼 짝을 이뤄요." },
+        { id:"2-6", ask:"괄호에 들어갈 조사로 알맞은 것은?",
+          jp:"家《いえ》（　）駅《えき》まで 歩《ある》きました。", hint:"집에서 역까지 걸었습니다.",
+          choices:["から","まで","に","を"], answer:0,
+          exp:"'~에서'라는 출발점에는 <b>から</b>가 들어갑니다. 이미 뒤에 まで(~까지)가 있으므로 「家から 駅まで」= '집에서 역까지'가 됩니다." },
+        { id:"2-7", ask:"괄호에 들어갈 조사로 알맞은 것은?",
+          jp:"田中《たなか》さん（　）車《くるま》は 赤《あか》いです。", hint:"다나카 씨의 차는 빨간색입니다.",
+          choices:["の","が","を","に"], answer:0,
+          exp:"소유·소속을 나타내는 <b>の</b>가 들어갑니다. 「田中さんの 車」= '다나카 씨의 차'. 우리말 '~의'와 같아요." },
+        { id:"2-8", ask:"괄호에 들어갈 조사로 알맞은 것은?",
+          jp:"だれ（　）来《き》ましたか。", hint:"누가 왔습니까?",
+          choices:["が","は","を","に"], answer:0,
+          exp:"의문사(だれ·なに)가 주어일 때는 <b>が</b>를 씁니다. 「だれが 来ましたか」= '누가 왔습니까?'. 이때 대답도 「田中さんが 来ました」처럼 が로 받아요." },
+        { id:"2-9", ask:"괄호에 들어갈 조사로 알맞은 것은?",
+          jp:"キムさん（　）学生《がくせい》です。", hint:"김 씨도 학생입니다.",
+          choices:["も","は","が","の"], answer:0,
+          exp:"'~도'라는 뜻을 더할 때는 <b>も</b>를 씁니다. 「キムさんも 学生です」= '김 씨도 학생입니다'. は는 '~은/는'으로 주제를 말할 때 쓰는 조사예요." },
+        { id:"2-10", ask:"괄호에 들어갈 조사로 알맞은 것은?",
+          jp:"パン（　）卵《たまご》を 買《か》いました。", hint:"빵과 달걀을 샀습니다.",
+          choices:["と","や","も","の"], answer:0,
+          exp:"두 가지를 빠짐없이 나열할 때는 <b>と</b>를 씁니다. 「パンと 卵」= '빵과 달걀'. や는 '~라든가 ~같은 것들'처럼 일부만 예로 들 때 써요." }
+      ]
+    },
+    {
+      id:"s3", no:3, title:"N4 핵심 문형",
+      desc:"자동사·타동사, 수수, 가능, 존경, て형 응용",
+      questions:[
+        { id:"3-1", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"ドアが（　）います。", hint:"문이 열려 있습니다.",
+          choices:["開《あ》いて","開《あ》けて","開《あ》けって","開《あ》かないで"], answer:0,
+          exp:"문이 '저절로 열린 상태'는 자동사 <b>開く → 開いて</b>를 씁니다. 「開ける」는 누군가 문을 여는 타동사라서 「ドアが 開けています」는 틀린 문장이에요." },
+        { id:"3-2", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"寒《さむ》いので、窓《まど》を（　）ください。", hint:"추우니까 창문을 닫아 주세요.",
+          choices:["閉《し》めて","閉《し》まって","閉《し》めて いて","閉《し》まりながら"], answer:0,
+          exp:"'창문을 닫다'처럼 대상을 움직이는 타동사는 <b>閉める → 閉めて</b>입니다. 「閉まる」는 문이 저절로 닫히는 자동사예요." },
+        { id:"3-3", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"友達《ともだち》が 私《わたし》に 辞書《じしょ》を（　）。", hint:"친구가 나에게 사전을 빌려 주었습니다.",
+          choices:["貸《か》してくれました","貸《か》してもらいました","貸《か》してあげました","借《か》りてくれました"], answer:0,
+          exp:"다른 사람이 나에게 해 준 일에는 <b>～てくれました</b>를 씁니다. 내가 남에게 받으면 ～てもらいました, 내가 남에게 해 주면 ～てあげました가 되어요." },
+        { id:"3-4", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"私《わたし》は 先生《せんせい》に 作文《さくぶん》を（　）。", hint:"나는 선생님께 작문을 봐 주셨습니다(교정받았습니다).",
+          choices:["直《なお》してもらいました","直《なお》してくれました","直《なお》してあげました","直《なお》させました"], answer:0,
+          exp:"'내가' 남에게 받은 일에는 <b>～てもらいました</b>를 씁니다. 주어가 「私は」이므로 「先生に 直してもらいました」가 자연스러워요." },
+        { id:"3-5", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"田中《たなか》さんは 漢字《かんじ》が（　）。", hint:"다나카 씨는 한자를 쓸 수 있습니다.",
+          choices:["書《か》けます","書《か》きます","書《か》いて います","書《か》こう"], answer:0,
+          exp:"5단 동사의 가능형은 う단 → え단으로 바꿉니다. 書く → <b>書ける → 書けます</b>. 「漢字が 書けます」= '한자를 쓸 수 있습니다'." },
+        { id:"3-6", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"先生《せんせい》は もう お帰《かえ》りに（　）。", hint:"선생님은 이미 돌아가셨습니다.",
+          choices:["なりました","しました","いました","ありました"], answer:0,
+          exp:"윗사람의 행동에는 존경 표현 <b>お＋ます어간＋になる</b>를 씁니다. 「お帰りになる」→ 「お帰りになりました」= '돌아가셨습니다'." },
+        { id:"3-7", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"パーティーの 前《まえ》に 部屋《へや》を 掃除《そうじ》して（　）。", hint:"파티 전에 미리 방을 청소해 둡니다.",
+          choices:["おきます","しまいます","あります","みます"], answer:0,
+          exp:"'미리 ~해 두다'는 <b>～ておきます</b>입니다. 「掃除しておきます」= '청소해 둡니다'. ～てしまいます는 '완전히 ~해 버리다'예요." },
+        { id:"3-8", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"ケーキを 全部《ぜんぶ》 食《た》べて（　）。", hint:"케이크를 전부 다 먹어 버렸습니다.",
+          choices:["しまいました","おきました","ありました","くれました"], answer:0,
+          exp:"'완전히 끝냈다' 또는 '아쉽게 ~해 버렸다'는 <b>～てしまいました</b>를 씁니다. 「全部 食べてしまいました」= '전부 먹어 버렸습니다'." },
+        { id:"3-9", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"この ケーキは とても おいし（　）。", hint:"이 케이크는 아주 맛있어 보입니다.",
+          choices:["そうです","いです","かったです","く なります"], answer:0,
+          exp:"い형용사의 '~해 보인다'는 い를 빼고 <b>～そうです</b>를 붙입니다. おいしい → おいし + そうです. 「おいしいです」는 보이는 느낌이 아니라 그냥 '맛있습니다'예요." },
+        { id:"3-10", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"音楽《おんがく》を 聞《き》き（　）勉強《べんきょう》します。", hint:"음악을 들으면서 공부합니다.",
+          choices:["ながら","まで","ので","たら"], answer:0,
+          exp:"'~하면서'는 동사의 ます어간에 <b>ながら</b>를 붙입니다. 「聞きながら」= '들으면서'. 뒤에는 주로 그 사람의 계속되는 행동이 와요." }
+      ]
+    },
+    {
+      id:"s4", no:4, title:"미니 실전 테스트",
+      desc:"어휘 + 문법 + 짧은 독해 종합 10문항",
+      questions:[
+        { id:"4-1", ask:"밑줄 친 말의 뜻으로 알맞은 것은?",
+          jp:"昨日《きのう》は とても [[疲《つか》れました]]。", hint:"어제는 아주 피곤했습니다.",
+          choices:["피곤했습니다","즐거웠습니다","바빴습니다","졸렸습니다"], answer:0,
+          exp:"「疲れる」는 '피곤하다'입니다. 「疲れました」= '피곤했습니다'. 「忙しい」는 '바쁘다', 「眠い」는 '졸리다'예요." },
+        { id:"4-2", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"雨《あめ》が 降《ふ》って いますから、傘《かさ》を（　）出《で》かけます。", hint:"비가 오니까 우산을 가지고 나갑니다.",
+          choices:["持《も》って","持《も》たないで","持《も》って いて","持《も》ちながら"], answer:0,
+          exp:"'가지고'는 持つ → <b>持って</b>입니다. 「傘を 持って 出かけます」= '우산을 가지고 나갑니다'. 持たないで는 '가지고 있지 않고'라는 뜻이 돼요." },
+        { id:"4-3", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"A：この 靴《くつ》、ちょっと 大《おお》きいですね。\nB：じゃあ、小《ちい》さい（　）を 見《み》せて ください。", hint:"B：그럼 작은 것을 보여 주세요.",
+          choices:["の","な","に","で"], answer:0,
+          exp:"앞에 나온 「靴」를 반복하지 않고 <b>の</b>로 받습니다. 「小さいの」= '작은 것'. い형용사 뒤에서 명사를 대신하는 の의 쓰임이에요." },
+        { id:"4-4", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"毎日《まいにち》 練習《れんしゅう》した（　）、試合《しあい》に 勝《か》てませんでした。", hint:"매일 연습했는데도 경기에 이기지 못했습니다.",
+          choices:["のに","ので","から","と"], answer:0,
+          exp:"'~했는데도'라는 역접에는 <b>のに</b>를 씁니다. ので·から는 이유, と는 '~하면'이라는 조건이 되어 문장이 이어지지 않아요." },
+        { id:"4-5", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"日本《にほん》へ 来《き》て（　）、もう ３年《ねん》に なります。", hint:"일본에 와서 벌써 3년이 됩니다.",
+          choices:["から","まで","ので","のに"], answer:0,
+          exp:"'~하고 나서 (지금까지)'는 <b>～てから</b>입니다. 「来てから」= '온 뒤로'. 시간의 시작점을 나타내요." },
+        { id:"4-6", ask:"다음 글을 읽고 물음에 답하세요. 비가 오는 날 이 사람이 하는 일은?",
+          jp:"わたしは 毎朝《まいあさ》 ６時《ろくじ》に 起《お》きて、近《ちか》くの 公園《こうえん》を 30分《さんじゅっぷん》 走《はし》ります。雨《あめ》の 日《ひ》は 走《はし》りません。家《いえ》で ストレッチを します。", hint:"나는 매일 아침 6시에 일어나 가까운 공원을 30분 달립니다. 비 오는 날은 달리지 않습니다. 집에서 스트레칭을 합니다.",
+          choices:["집에서 스트레칭을 한다","공원을 30분 달린다","6시에 일어나지 않는다","아무것도 하지 않는다"], answer:0,
+          exp:"본문에 「雨の日は 走りません。家で ストレッチを します」라고 했습니다. 비 오는 날에는 <b>집에서 스트레칭</b>을 해요." },
+        { id:"4-7", ask:"다음 안내문을 읽고 물음에 답하세요. 한 번에 빌릴 수 있는 책은 모두 몇 권?",
+          jp:"図書館《としょかん》の お知《し》らせ\n開《あ》いている 時間《じかん》：９時《くじ》から 18時《じゅうはちじ》まで\n休《やす》み：月曜日《げつようび》\n本《ほん》は 一度《いちど》に ５冊《ごさつ》まで 借《か》りられます。", hint:"도서관 안내 — 이용 시간 9시~18시, 휴관 월요일, 책은 한 번에 5권까지 빌릴 수 있습니다.",
+          choices:["５冊","１冊","９冊","18冊"], answer:0,
+          exp:"안내문의 「５冊まで 借りられます」가 답입니다. 「まで」는 '~까지', 「借りられます」는 借りる의 가능형으로 '빌릴 수 있습니다'라는 뜻이에요." },
+        { id:"4-8", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"この 漢字《かんじ》の 読《よ》み方《かた》を 教《おし》えて（　）ませんか。", hint:"이 한자의 읽는 방법을 가르쳐 주시지 않겠습니까?",
+          choices:["いただけ","もらえ","くれ","あげ"], answer:0,
+          exp:"정중하게 부탁할 때는 <b>～ていただけませんか</b>를 씁니다. 「教えていただけませんか」= '가르쳐 주시지 않겠습니까?'. ～てくれませんか보다 한 단계 공손한 표현이에요." },
+        { id:"4-9", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"来週《らいしゅう》 旅行《りょこう》に 行《い》く（　）です。", hint:"다음 주에 여행을 갈 생각입니다.",
+          choices:["つもり","ところ","ばかり","ながら"], answer:0,
+          exp:"'~할 생각·예정'은 동사 사전형 + <b>つもりです</b>입니다. 「行くつもりです」= '갈 생각입니다'. ～ところです는 '지금 막 ~하려는 참'이에요." },
+        { id:"4-10", ask:"괄호에 들어갈 말로 알맞은 것은?",
+          jp:"時間《じかん》が なかったので、朝《あさ》ごはんを 食《た》べ（　）学校《がっこう》へ 行《い》きました。", hint:"시간이 없어서 아침밥을 먹지 않고 학교에 갔습니다.",
+          choices:["ないで","なくて","ない","ません"], answer:0,
+          exp:"'~하지 않고 (다른 행동을 하다)'는 <b>～ないで</b>를 씁니다. 「食べないで 学校へ 行きました」= '먹지 않고 학교에 갔습니다'. なくて는 이유를 이어 말할 때 주로 써요." }
+      ]
+    }
+  ];
+
+  var LOCKICON = '<svg class="ic-lock" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" style="vertical-align:-1px"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="4.5" y="10" width="15" height="10" rx="2.5" fill="currentColor"/></svg>';
+  var PASS_SCORE = 90;          // 90점(9문항) 이상 통과
+  var PER_STEP = 10;
+  var STATE_KEY = "alohas_n4_state_v1";
+  var PREF_KEY  = "alohas_n4_prefs_v1";
+
+  /* =========================================================
+     2. 저장 (localStorage)
+     ========================================================= */
+  function emptyState(){
+    return { best:{}, wrong:{}, unlocked:[1], attempts:0, updated:null };
+  }
+  function loadState(){
+    var s = emptyState();
+    try{
+      var raw = localStorage.getItem(STATE_KEY);
+      if(raw){
+        var p = JSON.parse(raw) || {};
+        s.best = p.best && typeof p.best === "object" ? p.best : {};
+        s.wrong = p.wrong && typeof p.wrong === "object" ? p.wrong : {};
+        s.unlocked = Array.isArray(p.unlocked) ? p.unlocked : [1];
+        s.attempts = typeof p.attempts === "number" ? p.attempts : 0;
+        s.updated = p.updated || null;
+      }
+    }catch(e){ /* 저장소를 못 쓰면 이번 세션만 동작 */ }
+    s.unlocked = deriveUnlocked(s);
+    return s;
+  }
+  function deriveUnlocked(s){
+    var list = [1];
+    for(var i=2;i<=STEPS.length;i++){
+      var prevBest = s.best["s"+(i-1)];
+      if(typeof prevBest === "number" && prevBest >= PASS_SCORE) list.push(i);
+    }
+    return list;
+  }
+  function saveState(){
+    state.updated = new Date().toISOString();
+    try{ localStorage.setItem(STATE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+  function loadPrefs(){
+    var p = { furigana:true, meaning:false };
+    try{
+      var raw = localStorage.getItem(PREF_KEY);
+      if(raw){
+        var o = JSON.parse(raw) || {};
+        if(typeof o.furigana === "boolean") p.furigana = o.furigana;
+        if(typeof o.meaning === "boolean") p.meaning = o.meaning;
+      }
+    }catch(e){}
+    return p;
+  }
+  function savePrefs(){
+    try{ localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); }catch(e){}
+  }
+
+  var state = loadState();
+  var prefs = loadPrefs();
+
+  /* =========================================================
+     3. 유틸
+     ========================================================= */
+  function $(id){ return document.getElementById(id); }
+  function markup(str){
+    var s = String(str)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    s = s.replace(/\[\[([^\]]+)\]\]/g, '<span class="target">$1</span>');
+    s = s.replace(/([\u3400-\u4DBF\u4E00-\u9FFF々〆]+)《([^》]+)》/g, "<ruby>$1<rt>$2</rt></ruby>");
+    s = s.replace(/\n/g, "<br>");
+    return s;
+  }
+  function plain(str){
+    return String(str).replace(/《[^》]*》/g,"").replace(/\[\[|\]\]/g,"").replace(/\n/g," ");
+  }
+  function stepById(id){
+    for(var i=0;i<STEPS.length;i++) if(STEPS[i].id===id) return STEPS[i];
+    return null;
+  }
+  function bestOf(stepId){ var b = state.best[stepId]; return typeof b === "number" ? b : null; }
+  function isUnlocked(no){ return state.unlocked.indexOf(no) !== -1; }
+  function wrongsOf(stepId){ return Array.isArray(state.wrong[stepId]) ? state.wrong[stepId] : []; }
+  function stepIndexOf(step){ for(var i=0;i<STEPS.length;i++) if(STEPS[i].id===step.id) return i; return -1; }
+  function totalWrong(){
+    var n = 0;
+    for(var i=0;i<STEPS.length;i++) n += wrongsOf(STEPS[i].id).length;
+    return n;
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+
+  /* =========================================================
+     4. 홈 렌더링
+     ========================================================= */
+  function applyPrefs(){
+    document.body.classList.toggle("no-furi", !prefs.furigana);
+    document.body.classList.toggle("show-meaning", prefs.meaning);
+    $("tgFuri").setAttribute("aria-pressed", prefs.furigana ? "true" : "false");
+    $("tgMean").setAttribute("aria-pressed", prefs.meaning ? "true" : "false");
+  }
+
+  function renderHome(){
+    var list = $("stepList");
+    var html = "";
+    STEPS.forEach(function(step){
+      var unlocked = isUnlocked(step.no);
+      var best = bestOf(step.id);
+      var cleared = typeof best === "number" && best >= PASS_SCORE;
+      var wrongCount = wrongsOf(step.id).length;
+      var cls = "step-card" + (cleared ? " cleared" : (unlocked ? "" : " locked"));
+
+      html += '<article class="'+cls+'">';
+      html +=   '<div class="step-no">0'+step.no+'</div>';
+      html +=   '<div class="step-body">';
+      html +=     '<h3>STEP '+step.no+'. '+step.title+'</h3>';
+      html +=     '<p>'+step.desc+'</p>';
+      html +=     '<div class="step-meta">';
+      html +=       '<span class="tag">10문항 · 90점 통과</span>';
+      if(best !== null) html += '<span class="tag '+(cleared?"good":"")+'">최고 '+best+'점</span>';
+      if(wrongCount > 0) html += '<span class="tag hot">오답 '+wrongCount+'개</span>';
+      if(!unlocked) html += '<span class="tag">'+LOCKICON+' STEP '+(step.no-1)+' 통과 후 열림</span>';
+      html +=     '</div>';
+      html +=     '<div class="step-act">';
+      if(unlocked){
+        html += '<button class="btn coral" type="button" data-start="'+step.no+'">'+(best===null ? "학습 시작" : "다시 풀기")+'</button>';
+        if(wrongCount > 0) html += '<button class="btn ghost" type="button" data-review="'+step.no+'">오답만 다시 풀기</button>';
+      }else{
+        html += '<button class="btn" type="button" disabled>'+LOCKICON+' 잠김</button>';
+      }
+      html +=     '</div>';
+      html +=   '</div>';
+      if(cleared) html += '<div class="stamp">통과<br>合格</div>';
+      else if(!unlocked) html += '<div class="lock">'+LOCKICON+'</div>';
+      html += '</article>';
+    });
+    list.innerHTML = html;
+
+    // 여행 경로
+    var segs = document.querySelectorAll("#track .seg");
+    var passed = 0;
+    for(var i=0;i<STEPS.length;i++){
+      var b = bestOf(STEPS[i].id);
+      var ok = typeof b === "number" && b >= PASS_SCORE;
+      segs[i].className = "seg" + (ok ? " done" : "");
+      if(ok) passed++;
+      else if(isUnlocked(STEPS[i].no) && i === passed) segs[i].className = "seg now";
+    }
+    var nextStep = null;
+    for(var j=0;j<STEPS.length;j++){ if(isUnlocked(STEPS[j].no) && !(bestOf(STEPS[j].id) >= PASS_SCORE)){ nextStep = STEPS[j]; break; } }
+    if(passed >= STEPS.length) $("journeyText").textContent = "모든 단계 통과! 수고했어요";
+    else if(nextStep) $("journeyText").textContent = "이어서 STEP " + nextStep.no + "에 도전해요";
+    else $("journeyText").textContent = "STEP 1부터 시작해요";
+
+    $("btnWrong").textContent = "오답 노트 모아보기" + (totalWrong() ? " ("+totalWrong()+")" : "");
+  }
+
+  /* =========================================================
+     5. 퀴즈 진행
+     ========================================================= */
+  var session = null;   // {step, mode, queue:[문제], i, correct, answered}
+
+  function startStep(no, mode, onlyIds){
+    var step = STEPS[no-1];
+    if(!step || !isUnlocked(no)) return;
+    var queue;
+    if(mode === "review"){
+      var ids = onlyIds || wrongsOf(step.id);
+      queue = step.questions.filter(function(q){ return ids.indexOf(q.id) !== -1; });
+      if(queue.length === 0){ toast("이 단계에 남은 오답이 없어요!"); return; }
+    }else{
+      queue = step.questions.slice();
+    }
+    session = { step:step, mode:mode, queue:queue, i:0, correct:0, answered:false };
+    document.body.setAttribute("data-view","quiz");
+    renderQuestion();
+    window.scrollTo(0,0);
+  }
+
+  function renderQuestion(){
+    var q = session.queue[session.i];
+    session.answered = false;
+
+    $("quizLabel").textContent = "STEP " + session.step.no + (session.mode==="review" ? " · 오답 복습" : "");
+    $("quizCount").textContent = (session.i+1) + " / " + session.queue.length;
+    $("quizBar").style.width = (session.i / session.queue.length * 100) + "%";
+
+    $("qAsk").innerHTML = markup(q.ask);
+    $("qJp").innerHTML = markup(q.jp);
+    $("qHint").innerHTML = '<b class="hl">힌트</b> ' + markup(q.hint || "");
+
+    var box = $("choices");
+    box.innerHTML = "";
+    q.choices.forEach(function(c, idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice";
+      b.setAttribute("data-idx", idx);
+      b.innerHTML = '<span class="key">'+(idx+1)+'</span><span class="ctext">'+markup(c)+'</span>';
+      b.addEventListener("click", function(){ choose(idx); });
+      box.appendChild(b);
+    });
+
+    var fb = $("feedback");
+    fb.className = "feedback";
+    $("fbHead").textContent = "";
+    $("fbBody").innerHTML = "";
+    $("btnNext").textContent = (session.i + 1 === session.queue.length) ? "결과 보기 →" : "다음 문제 →";
+  }
+
+  function choose(idx){
+    if(!session || session.answered) return;
+    var q = session.queue[session.i];
+    session.answered = true;
+
+    var ok = idx === q.answer;
+    if(ok) session.correct++;
+
+    var buttons = $("choices").querySelectorAll(".choice");
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if(i === q.answer) b.classList.add("correct");
+      if(i === idx && !ok) b.classList.add("wrong");
+    });
+
+    // 오답 노트 갱신
+    var wl = wrongsOf(session.step.id).slice();
+    var at = wl.indexOf(q.id);
+    if(ok){
+      if(at !== -1) wl.splice(at,1);
+    }else{
+      if(at === -1) wl.push(q.id);
+    }
+    state.wrong[session.step.id] = wl;
+    saveState();
+
+    var fb = $("feedback");
+    fb.className = "feedback show " + (ok ? "ok" : "no");
+    $("fbHead").textContent = ok ? "정답이에요!" : "아쉬워요, 정답은 " + (q.answer+1) + "번입니다.";
+    $("fbBody").innerHTML = "<b>" + plain(q.choices[q.answer]) + "</b> — " + q.exp;
+    $("btnNext").focus({ preventScroll:true });
+  }
+
+  function nextQuestion(){
+    if(!session) return;
+    if(!session.answered) return;
+    if(session.i + 1 < session.queue.length){
+      session.i++;
+      renderQuestion();
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }else{
+      finishStep();
+    }
+  }
+
+  /* =========================================================
+     6. 결과
+     ========================================================= */
+  function finishStep(){
+    var step = session.step;
+    var total = session.queue.length;
+    var correct = session.correct;
+    var score = Math.round(correct / total * 100);
+    var pass = score >= PASS_SCORE;
+    var prevBest = bestOf(step.id);
+    var newBest = prevBest === null ? score : Math.max(prevBest, score);
+
+    if(session.mode === "full"){
+      state.best[step.id] = newBest;
+      state.attempts = (state.attempts || 0) + 1;
+    }else if(pass && (prevBest === null || prevBest < PASS_SCORE)){
+      // 오답을 모두 고쳤다면 구몬식으로 통과 처리
+      state.best[step.id] = newBest;
+    }
+    state.unlocked = deriveUnlocked(state);
+    saveState();
+
+    var nextNo = step.no + 1;
+    var hasNext = nextNo <= STEPS.length;
+    var nextUnlocked = hasNext && isUnlocked(nextNo);
+
+    var html = "";
+    var pct = score;
+    html += '<div class="score-ring" style="--pct:'+pct+'"><div class="score-inner"><b>'+score+'</b><span>점 / 100점</span></div></div>';
+    html += '<h2>' + (pass ? "통과했습니다!" : "90점에 조금 못 미쳤어요") + '</h2>';
+    html += '<p class="result-sub">' + (pass
+        ? (session.mode==="review" ? "오답을 모두 고쳤어요. 구몬식으로 이 단계를 마스터했어요!" : "10문항 중 " + correct + "문항 정답 — 다음 단계가 열렸어요.")
+        : "통과 기준은 10문항 중 <b>9문항(90점)</b>입니다. 틀린 문제만 다시 풀어 보세요.") + '</p>';
+
+    html += '<div class="result-row">';
+    html +=   '<div><span>단계</span><b>STEP '+step.no+'. '+step.title+'</b></div>';
+    html +=   '<div><span>정답</span><b>'+correct+' / '+total+'문항</b></div>';
+    html +=   '<div><span>단계 최고 점수</span><b>'+newBest+'점</b></div>';
+    html +=   '<div><span>남은 오답</span><b>'+wrongsOf(step.id).length+'개</b></div>';
+    html += '</div>';
+
+    html += '<div class="result-actions">';
+    if(pass && nextUnlocked){
+      html += '<button class="btn coral" type="button" data-go="'+nextNo+'">STEP '+nextNo+' 시작하기 →</button>';
+    }
+    if(!pass){
+      var remain = wrongsOf(step.id);
+      if(remain.length > 0){
+        html += '<button class="btn primary" type="button" data-review-now="'+step.no+'">틀린 문제만 다시 풀기 ('+remain.length+'문항)</button>';
+      }
+      html += '<button class="btn ghost" type="button" data-go="'+step.no+'">전체 다시 풀기</button>';
+    }
+    if(pass){
+      html += '<button class="btn ghost" type="button" data-go="'+step.no+'">한 번 더 풀기</button>';
+    }
+    html += '<button class="btn ghost" type="button" data-home="1">홈으로</button>';
+    html += '</div>';
+    if(pass) html += '<div class="big-stamp">합격<br>合格</div>';
+
+    $("resultCard").innerHTML = html;
+    document.body.setAttribute("data-view","result");
+    window.scrollTo(0,0);
+    renderHome();
+  }
+
+  /* =========================================================
+     7. 오답 노트
+     ========================================================= */
+  function openWrongNote(){
+    var body = $("wrongBody");
+    var foot = $("wrongFoot");
+    var html = "";
+    var n = 0;
+    STEPS.forEach(function(step){
+      var ids = wrongsOf(step.id);
+      if(!ids.length) return;
+      html += '<p style="font-size:12px;font-weight:900;color:#6C7788;margin:14px 0 8px">STEP '+step.no+'. '+step.title+'</p>';
+      step.questions.forEach(function(q){
+        if(ids.indexOf(q.id) === -1) return;
+        n++;
+        html += '<div class="wrong-item">';
+        html +=   '<div class="wtop"><span class="wstep">STEP '+step.no+'</span><span style="font-size:11.5px;color:#8A929E">'+q.id+'</span></div>';
+        html +=   '<div class="wjp">'+markup(q.jp)+'</div>';
+        html +=   '<div class="wans">정답 <b>'+plain(q.choices[q.answer])+'</b></div>';
+        html +=   '<div class="wexp">'+q.exp+'</div>';
+        html += '</div>';
+      });
+    });
+    if(n === 0){
+      html = '<div class="empty"><span class="big">—</span>아직 오답이 없어요.<br>한 단계를 풀면 틀린 문제가 여기에 모입니다.</div>';
+      foot.innerHTML = '<button class="btn ghost" type="button" data-close="wrong">닫기</button>';
+    }else{
+      foot.innerHTML = '<button class="btn ghost" type="button" data-close="wrong">닫기</button>' +
+                       '<button class="btn primary" type="button" data-review-all="1">오답만 모아 풀기 ('+n+'문항)</button>';
+    }
+    body.innerHTML = html;
+    body.scrollTop = 0;
+    $("wrongModal").classList.add("open");
+  }
+  function closeWrongNote(){ $("wrongModal").classList.remove("open"); }
+
+  /* =========================================================
+     8. 초기화
+     ========================================================= */
+  function resetAll(){
+    state = emptyState();
+    saveState();
+    renderHome();
+    $("confirmModal").classList.remove("open");
+    document.body.setAttribute("data-view","home");
+    toast("학습 기록을 초기화했어요. STEP 1부터 다시 시작!");
+  }
+
+  /* =========================================================
+     9. 이벤트 연결
+     ========================================================= */
+  function bindEvents(){
+    // 홈: 단계 카드 버튼
+    $("stepList").addEventListener("click", function(e){
+      var t = e.target.closest("button");
+      if(!t || t.disabled) return;
+      if(t.hasAttribute("data-start")) startStep(parseInt(t.getAttribute("data-start"),10), "full");
+      else if(t.hasAttribute("data-review")) startStep(parseInt(t.getAttribute("data-review"),10), "review");
+    });
+
+    // 결과 화면 버튼
+    $("resultCard").addEventListener("click", function(e){
+      var t = e.target.closest("button");
+      if(!t) return;
+      if(t.hasAttribute("data-go")) startStep(parseInt(t.getAttribute("data-go"),10), "full");
+      else if(t.hasAttribute("data-review-now")) startStep(parseInt(t.getAttribute("data-review-now"),10), "review");
+      else if(t.hasAttribute("data-home")){ document.body.setAttribute("data-view","home"); window.scrollTo(0,0); }
+    });
+
+    // 퀴즈
+    $("btnNext").addEventListener("click", nextQuestion);
+    $("btnBackHome").addEventListener("click", function(){
+      if(session && session.answered === false && session.i > 0){ /* 진행 중 나가도 저장된 오답은 유지 */ }
+      document.body.setAttribute("data-view","home");
+      renderHome();
+      window.scrollTo(0,0);
+    });
+
+    // 토글
+    $("tgFuri").addEventListener("click", function(){
+      prefs.furigana = !prefs.furigana; savePrefs(); applyPrefs();
+      toast(prefs.furigana ? "후리가나를 표시합니다" : "후리가나를 숨깁니다");
+    });
+    $("tgMean").addEventListener("click", function(){
+      prefs.meaning = !prefs.meaning; savePrefs(); applyPrefs();
+      toast(prefs.meaning ? "한국어 뜻 힌트를 표시합니다" : "한국어 뜻 힌트를 숨깁니다");
+    });
+
+    // 오답 노트
+    $("btnWrong").addEventListener("click", openWrongNote);
+    $("btnWrongTop").addEventListener("click", openWrongNote);
+    $("wrongClose").addEventListener("click", closeWrongNote);
+    $("wrongModal").addEventListener("click", function(e){
+      if(e.target === $("wrongModal")) closeWrongNote();
+    });
+    $("wrongFoot").addEventListener("click", function(e){
+      var t = e.target.closest("button");
+      if(!t) return;
+      if(t.hasAttribute("data-close")) closeWrongNote();
+      else if(t.hasAttribute("data-review-all")){
+        var first = null;
+        for(var i=0;i<STEPS.length;i++){ if(wrongsOf(STEPS[i].id).length && isUnlocked(STEPS[i].no)){ first = STEPS[i]; break; } }
+        closeWrongNote();
+        if(first){
+          document.body.setAttribute("data-view","home");
+          startStep(first.no, "review");
+        }else{
+          toast("지금 풀 수 있는 단계의 오답이 없어요");
+        }
+      }
+    });
+
+    // 초기화
+    $("btnReset").addEventListener("click", function(){ $("confirmModal").classList.add("open"); });
+    $("confirmNo").addEventListener("click", function(){ $("confirmModal").classList.remove("open"); });
+    $("confirmClose").addEventListener("click", function(){ $("confirmModal").classList.remove("open"); });
+    $("confirmYes").addEventListener("click", resetAll);
+    $("confirmModal").addEventListener("click", function(e){
+      if(e.target === $("confirmModal")) $("confirmModal").classList.remove("open");
+    });
+
+    // 키보드: 1~4 선택, Enter 다음
+    document.addEventListener("keydown", function(e){
+      if(document.body.getAttribute("data-view") !== "quiz") return;
+      if(!session) return;
+      if(e.key >= "1" && e.key <= "4" && !session.answered){
+        var idx = parseInt(e.key,10) - 1;
+        if(idx < session.queue[session.i].choices.length) choose(idx);
+      }else if(e.key === "Enter" && session.answered){
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // ESC: 모달 닫기
+    document.addEventListener("keydown", function(e){
+      if(e.key !== "Escape") return;
+      closeWrongNote();
+      $("confirmModal").classList.remove("open");
+    });
+  }
+
+  /* =========================================================
+     10. 시작
+     ========================================================= */
+  function init(){
+    applyPrefs();
+    bindEvents();
+    renderHome();
+    document.body.setAttribute("data-view","home");
+  }
+  init();
+
+  // 테스트·검증용 최소 인터페이스 (화면에는 영향 없음)
+  window.__alohas = {
+    steps: STEPS,
+    getState: function(){ return JSON.parse(JSON.stringify(state)); },
+    start: startStep,
+    choose: choose,
+    next: nextQuestion,
+    reset: resetAll,
+    getSession: function(){ return session; }
+  };
+})();
+</script>
+</body>
+</html>
